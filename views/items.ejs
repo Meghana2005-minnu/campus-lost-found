@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Items</title>
+</head>
+
+<body>
+
+<h1>Lost & Found Items</h1>
+
+<form action="/search" method="GET">
+
+    <input type="text" name="keyword" placeholder="Search items">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<br>
+
+<% items.forEach(item => { %>
+
+    <div style="border:1px solid black; padding:15px; margin:15px;">
+
+        <h2><%= item.itemName %></h2>
+
+        <p><strong>Description:</strong> <%= item.description %></p>
+
+        <p><strong>Location:</strong> <%= item.location %></p>
+
+        <p><strong>Category:</strong> <%= item.category %></p>
+
+        <p><strong>Status:</strong> <%= item.status %></p>
+
+        <p>
+            <strong>Claim Status:</strong>
+            <%= item.claimStatus %>
+        </p>
+
+        <% if(item.image) { %>
+
+            <img src="/uploads/<%= item.image %>" width="200">
+
+        <% } %>
+
+        <br><br>
+
+        <form action="/claim/<%= item._id %>" method="POST">
+
+            <button type="submit">
+
+                Claim Item
+
+            </button>
+
+        </form>
+
+    </div>
+
+<% }) %>
+
+</body>
+
+</html>

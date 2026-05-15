@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Panel</title>
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+
+<h2>All Users</h2>
+
+<% users.forEach(user => { %>
+
+    <div>
+
+        <p><%= user.name %></p>
+        <p><%= user.email %></p>
+
+    </div>
+
+<% }) %>
+
+<hr>
+
+<h2>All Items</h2>
+
+<% items.forEach(item => { %>
+
+    <div>
+
+        <h3><%= item.itemName %></h3>
+
+        <p><%= item.description %></p>
+
+        <p><%= item.status %></p>
+
+        <p><%= item.claimStatus %></p>
+
+        <form action="/delete-item/<%= item._id %>" method="POST">
+
+            <button type="submit">Delete</button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+<% }) %>
+
+</body>
+
+</html>
